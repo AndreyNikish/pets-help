@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Найди друга из приюта</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+  <style>
+    body {
+      background-color: #fffaf3;
+    }
+    header, footer {
+      background-color: #fff4e0;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    .pet-card {
+      padding: 1rem;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .pet-card img {
+      max-width: 100%;
+      border-radius: 12px;
+      height: 250px;
+      object-fit: cover;
+    }
+    .filters {
+      margin: 2rem 0;
+      padding: 1rem;
+      background: #fff8ec;
+      border-radius: 8px;
+    }
+    .favorites {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #fff8ec;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="container-fluid">
+  <ul>
+    <li><strong>Найди друга</strong></li>
+  </ul>
+  <ul>
+    <li><a href="#pets">Животные</a></li>
+    <li><a href="#filters">Фильтры</a></li>
+    <li><a href="#form" role="button">Оставить заявку</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="grid">
+    <section>
+      <hgroup>
+        <h2>Подбери себе питомца</h2>
+        <h3>Свайпай, лайкай, выбирай — как в Tinder</h3>
+      </hgroup>
+      <p>Находите собак и кошек из приютов Москвы и области. Свайпните влево, если не нравится, и вправо, если понравился питомец. Все понравившиеся автоматически попадут в «Избранное».</p>
+
+      <!-- Фильтры -->
+      <div id="filters" class="filters">
+        <h3>Фильтры поиска</h3>
+        <form class="grid">
+          <select>
+            <option>Возраст: 0-2 года</option>
+            <option>2-5 лет</option>
+            <option>5-8 лет</option>
+            <option>Больше 8 лет</option>
+          </select>
+          <select>
+            <option>Размер: маленький</option>
+            <option>средний</option>
+            <option>крупный</option>
+            <option>гигантский</option>
+          </select>
+          <select>
+            <option>Регион: Москва</option>
+            <option>Московская область</option>
+          </select>
+        </form>
+      </div>
+
+      <!-- Карточки животных -->
+      <h3 id="pets">Животные из приютов</h3>
+      <div class="grid">
+        <div class="pet-card">
+          <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16" alt="Собака">
+          <h4>Барсик, 2 года</h4>
+          <p>Добрый и игривый пёс, любит гулять и играть с детьми.</p>
+          <button>❤️ Нравится</button>
+          <button>✖ Не подходит</button>
+        </div>
+        <div class="pet-card">
+          <img src="https://images.unsplash.com/photo-1561948955-570b270e7c36" alt="Кошка">
+          <h4>Мурка, 3 года</h4>
+          <p>Спокойная кошка, ищет тёплый дом и ласковых хозяев.</p>
+          <button>❤️ Нравится</button>
+          <button>✖ Не подходит</button>
+        </div>
+        <div class="pet-card">
+          <img src="https://images.unsplash.com/photo-1598136490944-b7bfae6f87e6" alt="Щенок">
+          <h4>Шарик, 1 год</h4>
+          <p>Энергичный щенок, обожает бегать и играть с игрушками.</p>
+          <button>❤️ Нравится</button>
+          <button>✖ Не подходит</button>
+        </div>
+      </div>
+
+      <!-- Избранное -->
+      <div class="favorites">
+        <h3>Избранные питомцы</h3>
+        <p>Здесь будут отображаться все животные, которые вам понравились.</p>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<!-- Форма обратной связи -->
+<section aria-label="Subscribe example" id="form">
+  <div class="container">
+    <article>
+      <hgroup>
+        <h2>Заявка на усыновление</h2>
+        <h3>Укажите свои данные, и приют свяжется с вами</h3>
+      </hgroup>
+      <form class="grid">
+        <input type="text" id="firstname" name="firstname" placeholder="Ваше имя" aria-label="Ваше имя" required /><input type="email" id="email" name="email" placeholder="Email" aria-label="Email" required />
+        <button type="submit" onclick="event.preventDefault()">Отправить заявку</button>
+      </form>
+    </article>
+  </div>
+</section>
+
+<footer class="container">
+  <small>
+    <a href="#">О проекте</a> • <a href="#">Связаться с нами</a>
+  </small>
+  <p>⭐ Рейтинг приютов: Приют №1 (4.8), Приют №2 (4.6)</p>
+</footer>
+
+</body>
+</html>
